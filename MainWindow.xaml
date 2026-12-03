@@ -1,0 +1,121 @@
+﻿<Window x:Class="Lab4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сравнение сортировок (многопоточность)" Height="450" Width="700">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Размер массива и кнопка генерации -->
+        <Label Grid.Row="0" Grid.Column="0"
+               Content="Размер массива:" Margin="3"/>
+
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 IsEnabled="{Binding CanGenerate}"
+                 Text="{Binding ArraySize, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="3"/>
+
+        <Button Grid.Row="0" Grid.Column="2"
+                Content="Сгенерировать"
+                Command="{Binding GenerateArrayCommand}"
+                Margin="3"/>
+
+        <!-- Отображение исходного массива -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
+                   Text="{Binding OriginalArrayString}"
+                   Margin="3" TextWrapping="Wrap"/>
+
+        <!-- Кнопки запуска сортировок -->
+        <Button Grid.Row="2" Grid.Column="0"
+                Content="Пузырьковая" Command="{Binding BubbleSortCommand}"
+                Margin="3" Width="120"/>
+
+        <Button Grid.Row="2" Grid.Column="1"
+                Content="Быстрая" Command="{Binding QuickSortCommand}"
+                Margin="3" Width="120"/>
+
+        <Button Grid.Row="2" Grid.Column="2"
+                Content="Вставками" Command="{Binding InsertionSortCommand}"
+                Margin="3" Width="120"/>
+
+        <Button Grid.Row="2" Grid.Column="3"
+                Content="Шелла" Command="{Binding ShellSortCommand}"
+                Margin="3" Width="120"/>
+
+        <!-- Результаты сортировок -->
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="4" Margin="3">
+            <TextBlock Text="{Binding BubbleSortResult}" TextWrapping="Wrap"/>
+            <ProgressBar Height="10" Maximum="100"
+                         Value="{Binding BubbleProgress, Mode=OneWay}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="4" Margin="3">
+            <TextBlock Text="{Binding QuickSortResult}" TextWrapping="Wrap"/>
+            <ProgressBar Height="10" Maximum="100"
+                         Value="{Binding QuickProgress, Mode=OneWay}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="4" Margin="3">
+            <TextBlock Text="{Binding InsertionSortResult}" TextWrapping="Wrap"/>
+            <ProgressBar Height="10" Maximum="100"
+                         Value="{Binding InsertionProgress, Mode=OneWay}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="4" Margin="3">
+            <TextBlock Text="{Binding ShellSortResult}" TextWrapping="Wrap"/>
+            <ProgressBar Height="10" Maximum="100"
+                         Value="{Binding ShellProgress, Mode=OneWay}"/>
+        </StackPanel>
+
+        <!-- Общее число сравнений -->
+        <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="4"
+                   Text="{Binding TotalComparisons}"
+                   Margin="3" FontWeight="Bold"/>
+
+        <!-- Параметры запуска и отмена -->
+        <WrapPanel Grid.Row="8" Grid.ColumnSpan="4" Margin="3">
+            <Label Content="Количество потоков:"/>
+
+            <ComboBox Width="55" Margin="3"
+                      ItemsSource="{Binding ThreadChoices}"
+                      SelectedItem="{Binding ThreadCount, Mode=TwoWay}"
+                      IsEnabled="{Binding CanGenerate}"/>
+
+            <CheckBox Content="Общий массив"
+                      Margin="10,3" VerticalAlignment="Center"
+                      IsChecked="{Binding UseSharedArray}"
+                      IsEnabled="{Binding CanGenerate}"/>
+
+            <Button Content="Запустить все"
+                    Command="{Binding RunAllCommand}"
+                    Margin="3" Padding="8,2"/>
+
+            <Button Content="Прервать все потоки"
+                    Command="{Binding CancelAllCommand}"
+                    Margin="3" Padding="8,2"/>
+        </WrapPanel>
+
+        <!-- Общее время выполнения -->
+        <TextBlock Grid.Row="9" Grid.ColumnSpan="4"
+                   Text="{Binding TotalTime}"
+                   Margin="3" FontWeight="Bold"/>
+    </Grid>
+</Window>
